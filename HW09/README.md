@@ -30,7 +30,7 @@
 | 作業二 基礎（10） | 加入取得照片的函數，完成指定的影像處理任務 | `fetch_photo`（Wikimedia Commons）→ 分析曝光 → 提亮、增強對比、銳化 → 前後對照圖 | [2-3](#2-3-九個函數上網取得照片--影像處理) | `figures/runs/hw2_photo.png` |
 | 作業二 進階（10） | 加入 Cache，證明有無的差別（速度、表現） | 兩層快取（LLM 回覆 + 函數結果）：第 2 次 **25.5 s → 0.00 s、0 次 LLM 呼叫**，答案與輸出影像完全一致；無快取時兩次答案不同、其中一次失敗 | [2-4](#2-4-進階快取cache) | `Output/hw2_cache_experiment.json` |
 | 作業二 進階（10） | 加入 TTS 與 STT，以對話方式進行 | 第 10、11 個函數：gTTS + Whisper；3 輪語音對話，辨識錯誤率 0%，第 3 輪靠對話歷史找到上一輪的照片 | [2-5](#2-5-進階語音對話tts--stt) | `figures/runs/hw2_voice.png`、`Output/workspace/audio/` |
-| 作業三 基礎（6） | 設計 2 個 Agent Skills，用商用 / 開源 AI Agent 測試並說明用途 | `panorama-studio`、`visual-report`（Agent Skills 格式）；Claude Code（商用）載入並執行兩個 skill，完成拼接與報告；本作業的 agent 也使用它們 | [3-1](#3-1-兩個-agent-skills)、[3-2](#3-2-以商用-ai-agentclaude-code測試) | `skills/`、`figures/claude_code/`、`Output/claude_code_test/` |
+| 作業三 基礎（6） | 設計 2 個 Agent Skills，用商用 / 開源 AI Agent 測試並說明用途 | `panorama-studio`、`visual-report`（Agent Skills 格式）；在 Claude Code（商用）上測試：指定 skill 的 2 個任務都完成；任務不提 skill 名稱時，它只靠描述就自行選用兩個 skill；本作業的 agent 也使用它們 | [3-1](#3-1-兩個-agent-skills)、[3-2](#3-2-以商用-ai-agentclaude-code測試) | `skills/`、`figures/claude_code/`、`Output/claude_code_test/` |
 | 作業三 基礎（4） | 設計一個需要 ≥ 1 個 Agent Skill 的影像處理任務 | 全景 → 小行星效果 → HTML 成果報告，用到兩個 skill | [3-3](#3-3-影像任務skill--自行撰寫程式碼) | `figures/runs/hw3_MAIN.png` |
 | 作業三 基礎（10） | 讀完 Skill 後發現沒有合適程式碼，只能自己寫 | `panorama-studio` 只附了小行星的公式、沒有程式；agent 讀完參考文件後自己寫 `cv2.remap` 程式 | [3-3](#3-3-影像任務skill--自行撰寫程式碼) | `Output/workspace/code/`、`little_planet.jpg` |
 | 作業三 進階（5） | 展開 ReAct，證明每次決策都是從「2 個 Skill、11 個 Function、自行撰寫」中選擇 | 每一步都要宣告 `Decision`；4 個任務的最佳動作各不相同，agent 的選擇跟著任務變（有宣告的 15 步中，宣告與實際動作全部一致） | [3-4](#3-4-進階每一步的決策) | `Output/hw3_*.json`、`figures/runs/hw3_*.png` |
@@ -351,11 +351,32 @@ agent 的流程是 `fetch_photo` → `analyze_image` → `edit_image(["auto_enha
 
 **說明**
 - **兩個 skill 在商用 agent 上可以直接使用**：Claude Code 依任務指定的 skill 呼叫 `Skill` 工具，系統載入 SKILL.md，它再照其中的流程執行腳本。它也只在需要時才讀參考文件：遇到 WEAK 才讀 `troubleshooting.md`，用不到投影就沒讀 `projections.md`。這驗證了 Level 2–3 的按需載入在別的 agent 上也成立。
-- **這組測試沒有驗證的部分**：因為任務指定了 skill 的名稱，「只靠 Level 1 描述自己選用 skill」這一點沒有在 Claude Code 上測到。這一點由本作業 agent 的 3-4 實驗呈現（P1 沒有載入 skill，P2、MAIN 依描述載入）。
+- 上面兩個任務都指定了 skill 的名稱，所以另外做了下面的測試 2：不提 skill 名稱，看 Claude Code 會不會自己選用。
 - **它發現的兩個 skill 問題**（作為之後的改進方向）：
   1. SKILL.md 把輸出路徑寫死在 `Output/workspace/`，遇到使用者指定其他位置時要自行調整。
   2. `crop_borders.py` 的停止條件允許 0.2% 的黑色像素，所以四角會殘留幾個像素寬的黑色三角。
 - **與本作業 agent 的差異**：Claude Code 會用 `Read` 直接看圖判斷要不要做曝光調整；本作業的 agent 只能透過 `analyze_image` 的數值判斷。
+
+**測試 2：任務不指定 skill**
+
+給一個新的 Claude Code 工作階段的任務，完全沒有出現 skill 名稱：
+
+> Data/stitch 資料夾裡的照片，有哪些可以合成一張寬的風景照？請幫我做出來（四周不要有黑邊），再做一份可以直接分享給同學看的成果頁面，放上原始照片和成品，說明你做了哪些步驟。
+
+| 子任務 | Claude Code 的選擇 | 它回報的理由 |
+| :--- | :--- | :--- |
+| 哪些能拼、拼接、去黑邊 | 自行呼叫 `Skill` 工具載入 **panorama-studio** → `check_overlap.py`（排除報紙）→ `stitch.py` → `crop_borders.py` | 描述「把多張有重疊的照片拼接成全景圖並修整（檢查能否拼接…裁掉黑邊）」與任務正好對上 |
+| 「四周不要有黑邊」 | 檢查後發現 skill 裁邊的結果四邊仍有暗像素（上 267、下 258、左 94、右 29），**自己寫了 `strict_crop.py`**（最大無黑像素矩形 + 3 px 安全邊界） | skill 的程式允許 0.2% 黑色像素，不符合要求；新結果 2509×944，四邊暗像素 0 |
+| 可分享的成果頁 | 自行載入 **visual-report** → `make_report.py`（6 張圖、5 個步驟） | 描述「整理成一份可直接分享的 HTML 成果報告」符合需求 |
+| 曝光 | 沒有使用 `auto_exposure.py` | 三張原圖平均亮度 107.5 / 98.5 / 104.3，很接近 |
+
+這個測試在商用 agent 上驗證了兩件事：
+- **只看 Level 1 的描述就能依子任務選對 skill。**
+- **skill 的程式不夠用時，會讀完 skill、用完它的腳本後再自己寫程式補上**，和作業三要求的機制相同。
+
+輸出在 `Output/claude_code_test/auto/`，過程見 `figures/claude_code/session_log.md` 的測試 2。
+
+![Claude Code 自行選用 skill 產生的成果頁](figures/claude_code/auto_report_html.jpg)
 
 ### 3-3 影像任務：Skill + 自行撰寫程式碼
 

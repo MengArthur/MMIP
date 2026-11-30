@@ -13,7 +13,7 @@
 | ReAct | agent 迴圈、解析、三種 Prompting | 用模擬 LLM 與 Qwen2.5-0.5B 跑過完整流程。發現模型一次輸出好幾個動作時，後面它自己編的步驟會被放回對話，改成只寫回實際執行的動作 |
 | Skills | 兩個 skill 與 Level 1–3 按需載入 | 檢查 skill 腳本可以單獨執行；確認 `projections.md` 只有公式、沒有程式，讓「讀完 skill 後只能自己寫」的情境成立 |
 | 執行 | Colab 連不上，改在實驗室伺服器以 `jupyter nbconvert --execute` 執行 | 指令由我自己在伺服器上執行，AI 不直接連線 |
-| 商用 agent 測試 | 在 HW09 資料夾開一個新的 Claude Code 工作階段，只給它兩個任務敘述，讓它自己選用 skill | 從該工作階段的紀錄節錄每一步與腳本輸出（`figures/claude_code/session_log.md`）；它指出的兩個 skill 問題（輸出路徑寫死、裁邊殘留細小黑角）照實寫進報告 |
+| 商用 agent 測試 | 在 HW09 資料夾開新的 Claude Code 工作階段：測試 1 給兩個指定 skill 的任務；測試 2 依審查建議補做，任務不提 skill 名稱，看它會不會只靠描述自己選用 | 從該工作階段的紀錄節錄每一步與腳本輸出（`figures/claude_code/session_log.md`）；它指出的兩個 skill 問題（輸出路徑寫死、裁邊殘留細小黑角）照實寫進報告 |
 | 結果分析 | 依 `Output/` 的紀錄撰寫 README | 第一次執行有 39/161 步是 Gemini 空白回覆，而且沒有記錄原因。加入 `finish_reason` 紀錄與重試後，重跑受影響的部分，查出原因是 `MALFORMED_RESPONSE`。README 中每個數字都回到 `Output/*.json` 核對，無法確定的原因明確寫成「不知道」 |
 
 ## 2. 誠信原則
