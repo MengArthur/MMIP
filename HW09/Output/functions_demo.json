@@ -1,0 +1,308 @@
+{
+ "get_weather": {
+  "group": "basic",
+  "purpose": "查詢城市未來幾天的天氣預報（天氣狀況、最高 / 最低溫、降雨機率）",
+  "signature": "get_weather(city: string, days: integer = 3)",
+  "args": {
+   "city": "Kyoto",
+   "days": 2
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "city": "京都",
+    "country": "日本",
+    "latitude": 35.02107,
+    "longitude": 135.75385,
+    "timezone": "Asia/Tokyo",
+    "daily": [
+     {
+      "date": "2026-11-30",
+      "weather": "大致晴朗",
+      "temp_max_c": 14.2,
+      "temp_min_c": 4.1,
+      "rain_probability_pct": 0
+     },
+     {
+      "date": "2026-12-01",
+      "weather": "局部多雲",
+      "temp_max_c": 18.4,
+      "temp_min_c": 7.4,
+      "rain_probability_pct": 8
+     }
+    ],
+    "source": "open-meteo.com"
+   },
+   "seconds": 1.559,
+   "cached": false
+  }
+ },
+ "search_wikipedia": {
+  "group": "basic",
+  "purpose": "查詢維基百科條目摘要（事實、數據、介紹）",
+  "signature": "search_wikipedia(query: string, lang: string (zh | en | ja) = \"zh\")",
+  "args": {
+   "query": "台北101"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "title": "台北101",
+    "summary": "台北101 是位於臺灣臺北市信義區的超高層摩天大樓，作為主體建築的塔樓高508公尺，地上101層、地下5層，附設的裙樓則為購物中心「TAIPEI 101 MALL」。於2004年12月31日落成至2010年1月4日由CTBUH認定為世界第一高樓；目前是臺灣第一高樓，以及臺灣唯一高度超過500公尺、樓層超過100層的建築物，不僅是世界上第一座高度超過半公里（約0.3英里）的建築物，也是全世界第11高建築物。其興建及經營機構為台北金融大樓公司。\n",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E5%8C%97101",
+    "source": "zh.wikipedia.org"
+   },
+   "seconds": 0.266,
+   "cached": false
+  }
+ },
+ "convert_currency": {
+  "group": "basic",
+  "purpose": "依當日匯率換算貨幣金額",
+  "signature": "convert_currency(amount: number, from_currency: string, to_currency: string)",
+  "args": {
+   "amount": 2100,
+   "from_currency": "JPY",
+   "to_currency": "TWD"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "amount": 2100.0,
+    "from": "JPY",
+    "to": "TWD",
+    "rate": 0.206718,
+    "converted": 434.11,
+    "rate_date": "Mon, 30 Nov 2026",
+    "source": "open.er-api.com"
+   },
+   "seconds": 0.61,
+   "cached": false
+  }
+ },
+ "calculate": {
+  "group": "basic",
+  "purpose": "精確計算數學運算式（加減乘除、次方、sqrt 等），避免心算錯誤",
+  "signature": "calculate(expression: string)",
+  "args": {
+   "expression": "(634 - 508) / 508 * 100"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "expression": "(634 - 508) / 508 * 100",
+    "value": 24.80315
+   },
+   "seconds": 0.0,
+   "cached": false
+  }
+ },
+ "manage_notes": {
+  "group": "basic",
+  "purpose": "儲存、列出或讀取筆記（保存行程、比較結果等，之後的對話可再讀出）",
+  "signature": "manage_notes(action: string (save | list | read), title: string = null, content: string = null)",
+  "args": {
+   "action": "save",
+   "title": "測試",
+   "content": "這是一則測試筆記"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "saved": "測試",
+    "n_notes": 1,
+    "file": "notes.json"
+   },
+   "seconds": 0.0,
+   "cached": false
+  }
+ },
+ "analyze_image": {
+  "group": "image",
+  "purpose": "分析影像：尺寸、曝光（亮度）、對比、清晰度、主要顏色、特徵點數；給 compare_with 時估計兩張照片的重疊程度，判斷能否拼接",
+  "signature": "analyze_image(path: string, compare_with: string = null)",
+  "args": {
+   "path": "Data/stitch/boat1.jpg",
+   "compare_with": "Data/stitch/boat2.jpg"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "path": "Data/stitch/boat1.jpg",
+    "width": 3888,
+    "height": 2592,
+    "file_kb": 718.5,
+    "brightness": 107.8,
+    "contrast": 38.7,
+    "sharpness": 321.2,
+    "exposure": "正常",
+    "focus": "清晰",
+    "black_border_ratio": 0.007,
+    "dominant_colors": [
+     {
+      "rgb_hex": "#717070",
+      "share": 0.36
+     },
+     {
+      "rgb_hex": "#473f3b",
+      "share": 0.34
+     },
+     {
+      "rgb_hex": "#9a948f",
+      "share": 0.3
+     }
+    ],
+    "keypoints": 2000,
+    "overlap_with": {
+     "other": "Data/stitch/boat2.jpg",
+     "matches": 389,
+     "inliers": 370,
+     "stitchable": true,
+     "overlap_ratio": 0.67
+    }
+   },
+   "seconds": 0.222,
+   "cached": false
+  }
+ },
+ "edit_image": {
+  "group": "image",
+  "purpose": "依序套用影像處理操作並輸出新檔：auto_enhance（自動提亮 + 增強對比）、gamma:數值（小於 1 提亮，例如 gamma:0.6）、clahe、sharpen、denoise、crop_borders（裁掉拼接後的黑邊）、resize:最長邊像素（例如 resize:1280）、rotate:角度（90、180、270）、grayscale、edges；make_comparison=true 會另存處理前後對照圖",
+  "signature": "edit_image(path: string, operations: array, make_comparison: boolean = false)",
+  "args": {
+   "path": "Data/stitch/boat1.jpg",
+   "operations": [
+    "resize:800",
+    "auto_enhance"
+   ],
+   "make_comparison": true
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "input": "Data/stitch/boat1.jpg",
+    "operations": [
+     "resize:800",
+     "auto_enhance"
+    ],
+    "output": "Output/workspace/images/boat1_edit_919f6b.jpg",
+    "width": 800,
+    "height": 533,
+    "before": {
+     "brightness": 107.8,
+     "contrast": 38.7,
+     "sharpness": 321.2,
+     "exposure": "正常",
+     "focus": "清晰",
+     "black_border_ratio": 0.007
+    },
+    "after": {
+     "brightness": 114.3,
+     "contrast": 43.5,
+     "sharpness": 992.1,
+     "exposure": "正常",
+     "focus": "清晰",
+     "black_border_ratio": 0.003
+    },
+    "comparison": "Output/workspace/images/boat1_compare_919f6b.jpg"
+   },
+   "seconds": 0.117,
+   "cached": false
+  }
+ },
+ "stitch_images": {
+  "group": "image",
+  "purpose": "把多張有重疊的照片拼接成一張全景圖（Image Stitching）；mode=panorama 適用轉動相機拍的風景，scans 適用平面文件或平移拍攝",
+  "signature": "stitch_images(paths: array, mode: string (panorama | scans) = \"panorama\", output_name: string = \"panorama\")",
+  "args": {
+   "paths": [
+    "Data/stitch/boat1.jpg",
+    "Data/stitch/boat2.jpg",
+    "Data/stitch/boat3.jpg"
+   ]
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "output": "Output/workspace/images/panorama_73de4b.jpg",
+    "mode": "panorama",
+    "n_inputs": 3,
+    "width": 1905,
+    "height": 798,
+    "stitch_seconds": 0.28,
+    "black_border_ratio": 0.039,
+    "hint": "全景四周常有黑邊，可用 edit_image 的 crop_borders 裁掉"
+   },
+   "seconds": 0.352,
+   "cached": false
+  }
+ },
+ "fetch_photo": {
+  "group": "photo",
+  "purpose": "上網取得照片：在 Wikimedia Commons（自由授權圖庫）搜尋並下載照片，回傳檔案路徑、作者與授權",
+  "signature": "fetch_photo(query: string, n: integer = 1, min_width: integer = 800)",
+  "args": {
+   "query": "Taipei 101 night",
+   "n": 1
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "query": "Taipei 101 night",
+    "paths": [
+     "Output/workspace/photos/f0495be05a0e.jpg"
+    ],
+    "photos": [
+     {
+      "path": "Output/workspace/photos/f0495be05a0e.jpg",
+      "title": "Taipei 101 Night View.jpg",
+      "author": "Kenneth Lee",
+      "license": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Taipei_101_Night_View.jpg"
+     }
+    ],
+    "source": "commons.wikimedia.org"
+   },
+   "seconds": 2.032,
+   "cached": false
+  }
+ },
+ "text_to_speech": {
+  "group": "speech",
+  "purpose": "把文字轉成語音檔（mp3），用來朗讀回答或製作語音提示",
+  "signature": "text_to_speech(text: string, lang: string (zh-TW | en) = \"zh-TW\", output_name: string = null)",
+  "args": {
+   "text": "您好，我是影像處理小幫手。"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "audio_path": "Output/workspace/audio/tts_8ed8dd5a.mp3",
+    "engine": "gTTS",
+    "chars": 13,
+    "duration_s": 4.1
+   },
+   "seconds": 9.414,
+   "cached": false
+  }
+ },
+ "speech_to_text": {
+  "group": "speech",
+  "purpose": "把語音檔（mp3 / wav）轉成文字（語音辨識，Whisper）",
+  "signature": "speech_to_text(audio_path: string, language: string (zh | en) = \"zh\")",
+  "args": {
+   "audio_path": "Data/audio/question_zh.mp3"
+  },
+  "observation": {
+   "ok": true,
+   "result": {
+    "text": "請幫我把資料家裡傳的照片拼成一張全景圖。",
+    "audio_path": "Data/audio/question_zh.mp3",
+    "duration_s": 7.0,
+    "model": "whisper-large-v3-turbo"
+   },
+   "seconds": 32.323,
+   "cached": false
+  }
+ }
+}

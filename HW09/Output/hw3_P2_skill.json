@@ -1,0 +1,126 @@
+{
+ "task": "我用自己的照片拼全景時出現 ERR_HOMOGRAPHY_EST_FAIL，這是什麼意思？該怎麼處理？",
+ "llm": "gemini-3.5-flash-lite",
+ "style": "tripo",
+ "final": "當你在拼全景時出現 `ERR_HOMOGRAPHY_EST_FAIL` 錯誤，這代表**「單應性矩陣（Homography）估算失敗」**。\n\n### 常見原因：\n1. **重疊區缺乏紋理**：例如拍攝了過多的天空、白牆、平靜的水面等沒有明顯特徵的區域，導致演算法無法找到足夠的特徵點進行匹配。\n2. **模式選錯**：把平面文件或近距離拍的牆面誤用成 `--mode panorama` 模式。\n3. **照片順序錯誤**：相鄰照片的拍攝順序錯亂。\n\n### 建議處理方式：\n1. **切換模式**：如果是平面文件、白牆或相機平移拍攝的照片，請改用 `--mode scans` 模式。\n2. **檢查拍攝內容**：確保照片的重疊區域包含豐富的紋理、物件或細節（避免純色背景或天空）。\n3. **確認照片順序**：確認傳入的照片順序是否正確（通常由左到右或由上到下）。",
+ "status": "answered",
+ "steps": [
+  {
+   "step": 1,
+   "raw": "Thought: 使用者問到拼全景時出現 ERR_HOMOGRAPHY_EST_FAIL 的意思與處理方式。這屬於 panorama-studio 這個 Agent Skill 的範疇，我需要載入該 skill 來查詢相關錯誤與解決辦法。\nDecision: skill\nAction: use_skill\nAction Input: {\"name\": \"panorama-studio\"}",
+   "finish_reason": [
+    "STOP"
+   ],
+   "thought": "使用者問到拼全景時出現 ERR_HOMOGRAPHY_EST_FAIL 的意思與處理方式。這屬於 panorama-studio 這個 Agent Skill 的範疇，我需要載入該 skill 來查詢相關錯誤與解決辦法。",
+   "decision": "skill",
+   "action": "use_skill",
+   "args": {
+    "name": "panorama-studio"
+   },
+   "llm_seconds": 6.166,
+   "llm_cached": false,
+   "n_in": 2081,
+   "n_out": 73,
+   "kind": "skill",
+   "observation": {
+    "ok": true,
+    "result": {
+     "skill": "panorama-studio",
+     "instructions": "# Panorama Studio\n\n把同一場景、彼此重疊的多張照片做成一張乾淨的全景圖。所有腳本都在 `scripts/`，用 HW09 根目錄作為工作目錄執行，輸出請放在 `Output/workspace/` 底下。\n\n## 建議流程\n\n1. **確認能不能拼**：相鄰兩張照片最好有 30–60% 的重疊。\n   `python scripts/check_overlap.py <img1> <img2> [<img3> ...]`\n   會列出每一對相鄰照片的特徵匹配數與 RANSAC 內點數；內點數低於 25 的那一對很可能拼不起來（請參考 `references/troubleshooting.md`）。\n2. **選擇模式**：\n   - `panorama`：站在原地轉動相機拍的風景（最常見）。\n   - `scans`：平面文件、白板、或相機平移拍攝的牆面。\n3. **拼接**：\n   `python scripts/stitch.py --mode panorama --out Output/workspace/skill/pano.jpg <img1> <img2> ...`\n4. **裁掉黑邊**：拼接後四周會有不規則黑邊。\n   `python scripts/crop_borders.py <輸入> <輸出>`\n5. **（選用）曝光一致化**：照片曝光差異大或整體偏暗時。\n   `python scripts/auto_exposure.py <輸入> <輸出>`\n\n## 腳本一覽（本 skill 提供的程式只涵蓋下表）\n\n| 腳本 | 功能 | 參數 |\n| :--- | :--- | :--- |\n| `check_overlap.py` | 相鄰照片的匹配數、內點數、是否可拼接 | 影像路徑（依拍攝順序） |\n| `stitch.py` | OpenCV Stitcher 拼接 | `--mode panorama\\|scans --out <檔案> <影像...>` |\n| `crop_borders.py` | 裁掉拼接後的黑邊（最大無黑邊矩形） | `<輸入> <輸出>` |\n| `auto_exposure.py` | 依平均亮度做 gamma 校正 + CLAHE | `<輸入> <輸出>` |\n\n每個腳本最後一行都會印出一行 JSON（輸出路徑、尺寸等），可直接當作結果。\n\n## 參考文件（需要時再讀）\n\n- `references/troubleshooting.md`：拼接失敗的錯誤碼、原因與處理方式。\n- `references/projections.md`：全景常見的投影與特效（圓柱、球面、小行星／兔子洞）的座標轉換公式。\n\n## 注意事項\n\n- 照片請依拍攝順序（由左到右）給。\n- 輸入大於 1600 像素時腳本會先縮小再拼接，速度較快且結果幾乎不變。\n- 不要對拼接前的照片做裁切或旋轉，會破壞重疊區域的特徵。",
+     "files": [
+      "references/projections.md",
+      "references/troubleshooting.md",
+      "scripts/auto_exposure.py",
+      "scripts/check_overlap.py",
+      "scripts/crop_borders.py",
+      "scripts/stitch.py"
+     ]
+    },
+    "seconds": 0.0,
+    "cached": false
+   },
+   "tool_seconds": 0.0,
+   "tool_cached": false
+  },
+  {
+   "step": 2,
+   "raw": "Thought: 了解了 panorama-studio skill 的內容，其中有提到 `references/troubleshooting.md` 包含拼接失敗的錯誤碼、原因與處理方式。我需要讀取該檔案來找到 `ERR_HOMOGRAPHY_EST_FAIL` 的解釋與解決辦法。\nDecision: skill\nAction: read_skill_file\nAction Input: {\"skill\": \"panorama-studio\", \"path\": \"references/troubleshooting.md\"}",
+   "finish_reason": [
+    "MALFORMED_RESPONSE",
+    "MALFORMED_RESPONSE",
+    "STOP"
+   ],
+   "thought": "了解了 panorama-studio skill 的內容，其中有提到 `references/troubleshooting.md` 包含拼接失敗的錯誤碼、原因與處理方式。我需要讀取該檔案來找到 `ERR_HOMOGRAPHY_EST_FAIL` 的解釋與解決辦法。",
+   "decision": "skill",
+   "action": "read_skill_file",
+   "args": {
+    "skill": "panorama-studio",
+    "path": "references/troubleshooting.md"
+   },
+   "llm_seconds": 19.342,
+   "llm_cached": false,
+   "n_in": 8808,
+   "n_out": 247,
+   "kind": "skill",
+   "observation": {
+    "ok": true,
+    "result": {
+     "skill": "panorama-studio",
+     "path": "references/troubleshooting.md",
+     "content": "# 拼接失敗的處理\n\n| 錯誤 | 常見原因 | 處理方式 |\n| :--- | :--- | :--- |\n| `ERR_NEED_MORE_IMGS` | 照片之間重疊太少，或其中一張與其他照片無關 | 用 `check_overlap.py` 找出 WEAK 的那一對；移除無關照片，或補拍重疊 30% 以上的照片 |\n| `ERR_HOMOGRAPHY_EST_FAIL` | 重疊區缺乏紋理（天空、白牆、水面），或模式選錯 | 平面文件改用 `--mode scans`；風景照確認順序正確 |\n| `ERR_CAMERA_PARAMS_ADJUST_FAIL` | 視差太大（拍攝時移動了位置）或鏡頭畸變嚴重 | 改用 `scans` 模式，或減少照片數量分段拼接 |\n| 拼接成功但有鬼影 | 重疊區有移動的人或車 | 改用其他照片，或接受鬼影 |\n| 拼接成功但明顯彎曲 | 相機沒有水平轉動 | 先裁邊，再視需要旋轉 |\n\n**判斷是否需要先縮小**：照片長邊超過 1600 像素時，`stitch.py` 會自動縮小。拼接時間大約與像素數成正比。\n"
+    },
+    "seconds": 0.0,
+    "cached": false
+   },
+   "tool_seconds": 0.0,
+   "tool_cached": false
+  },
+  {
+   "step": 3,
+   "raw": "Thought: 已經從 `references/troubleshooting.md` 取得 `ERR_HOMOGRAPHY_EST_FAIL` 的完整解釋與處理方式，現在可以回答使用者了。\nDecision: answer\nFinal Answer: 當你在拼全景時出現 `ERR_HOMOGRAPHY_EST_FAIL` 錯誤，這代表**「單應性矩陣（Homography）估算失敗」**。\n\n### 常見原因：\n1. **重疊區缺乏紋理**：例如拍攝了過多的天空、白牆、平靜的水面等沒有明顯特徵的區域，導致演算法無法找到足夠的特徵點進行匹配。\n2. **模式選錯**：把平面文件或近距離拍的牆面誤用成 `--mode panorama` 模式。\n3. **照片順序錯誤**：相鄰照片的拍攝順序錯亂。\n\n### 建議處理方式：\n1. **切換模式**：如果是平面文件、白牆或相機平移拍攝的照片，請改用 `--mode scans` 模式。\n2. **檢查拍攝內容**：確保照片的重疊區域包含豐富的紋理、物件或細節（避免純色背景或天空）。\n3. **確認照片順序**：確認傳入的照片順序是否正確（通常由左到右或由上到下）。",
+   "finish_reason": [
+    "STOP"
+   ],
+   "thought": "已經從 `references/troubleshooting.md` 取得 `ERR_HOMOGRAPHY_EST_FAIL` 的完整解釋與處理方式，現在可以回答使用者了。",
+   "decision": "answer",
+   "action": null,
+   "args": null,
+   "llm_seconds": 5.176,
+   "llm_cached": false,
+   "n_in": 3365,
+   "n_out": 291,
+   "kind": "answer",
+   "final": "當你在拼全景時出現 `ERR_HOMOGRAPHY_EST_FAIL` 錯誤，這代表**「單應性矩陣（Homography）估算失敗」**。\n\n### 常見原因：\n1. **重疊區缺乏紋理**：例如拍攝了過多的天空、白牆、平靜的水面等沒有明顯特徵的區域，導致演算法無法找到足夠的特徵點進行匹配。\n2. **模式選錯**：把平面文件或近距離拍的牆面誤用成 `--mode panorama` 模式。\n3. **照片順序錯誤**：相鄰照片的拍攝順序錯亂。\n\n### 建議處理方式：\n1. **切換模式**：如果是平面文件、白牆或相機平移拍攝的照片，請改用 `--mode scans` 模式。\n2. **檢查拍攝內容**：確保照片的重疊區域包含豐富的紋理、物件或細節（避免純色背景或天空）。\n3. **確認照片順序**：確認傳入的照片順序是否正確（通常由左到右或由上到下）。"
+  }
+ ],
+ "n_steps": 3,
+ "n_llm_calls": 3,
+ "tokens_in": 14254,
+ "tokens_out": 611,
+ "seconds": 30.69,
+ "format_errors": 0,
+ "empty_replies": 0,
+ "tool_errors": 0,
+ "tools_used": [
+  "use_skill",
+  "read_skill_file"
+ ],
+ "system_prompt_chars": 4327,
+ "skill_loads": [
+  [
+   "L2",
+   "panorama-studio",
+   "SKILL.md"
+  ],
+  [
+   "L3-ref",
+   "panorama-studio",
+   "references/troubleshooting.md"
+  ]
+ ],
+ "level1_chars": 205,
+ "skill_body_chars": {
+  "panorama-studio": 1257,
+  "visual-report": 563
+ }
+}

@@ -1,0 +1,15 @@
+torch
+numpy
+pandas
+matplotlib
+Pillow
+requests
+transformers==5.15.0          # Qwen3-4B-Instruct-2507 (second LLM) and Whisper large-v3-turbo (speech_to_text)
+accelerate
+opencv-python-headless        # analyze_image / edit_image / stitch_images and the panorama-studio skill scripts
+google-genai>=1.30            # Gemini (first LLM); key from GEMINI_API_KEY / Colab Secrets
+gTTS                          # text_to_speech
+edge-tts                      # text_to_speech fallback
+librosa                       # reading mp3 / wav for speech_to_text
+opencc-python-reimplemented   # Whisper output -> Traditional Chinese
+gradio>=5

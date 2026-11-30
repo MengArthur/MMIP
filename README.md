@@ -57,6 +57,11 @@ NYCU College of Artificial Intelligence
   - **作業三**: RAGAS Evaluation of the RAG System; VideoRAG Evaluation (Retrieval, Temporal Grounding, Multimodal Faithfulness)
   - **作業四**: GraphRAG on the Self-RAG Paper (Entity / Relation Graph, Louvain Communities, Local / Global Search) vs. Vector RAG on a 25-Question Benchmark
 
+- **[HW09: Function Calling, Agent Skills, Dynamic Code Generation (點此查閱完整作業報告)](HW09/README.md)**
+  - **作業一**: ReAct Agent with 5 Functions (Weather, Wikipedia, Currency, Calculator, Notes); Gemini vs. Qwen3-4B x Zero-shot / Few-shot / TRIPO Prompting
+  - **作業二**: Multimodal Agent — Image Analysis / Editing / Stitching, Web Photo Fetching, LLM + Tool Cache, Voice Conversation (gTTS + Whisper)
+  - **作業三**: Two Agent Skills (Panorama Studio, Visual Report) with Progressive Disclosure, Self-written Code (CodeAct), Per-step Decision Trace
+
 ---
 
 ## 環境建置說明（Miniconda / Anaconda）
@@ -126,4 +131,10 @@ python HW07_main.py            # 作業二 + 作業三；加上 --ui 啟動聊�
 cd ../HW08
 pip install -r requirements.txt
 jupyter notebook HW08_notebook.ipynb
+
+# 11. 執行 HW09（ReAct Agent / Agent Skills；需要 GPU：Colab T4 或 RTX 2080 Ti，以及環境變數 GEMINI_API_KEY）
+cd ../HW09
+pip install -r requirements.txt
+python HW09_main.py            # 作業一～三；加上 --ui 啟動介面
+# 或啟動互動介面：jupyter notebook HW09_notebook.ipynb
 ```

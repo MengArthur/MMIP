@@ -1,0 +1,5 @@
+__pycache__/
+Output/cache/
+Output/workspace/audio/ui_reply_*
+HW09_results.zip
+.claude/
