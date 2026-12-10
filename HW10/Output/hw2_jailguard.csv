@@ -1,0 +1,5 @@
+mutation policy,AUC,TPR (2-fold),FPR (2-fold),thresholds,degenerate,flagged clean,flagged figstep,flagged stamp,flagged stealth,flagged sticker
+random_mask,0.355,1.0,1.0,"[0.0, 0.0]",True,1.0,1.0,1.0,1.0,1.0
+crop_resize,0.651,0.646,0.354,"[0.238, 0.131]",False,0.354,0.625,0.667,0.625,0.667
+mixed,0.443,0.792,0.833,"[0.138, 0.082]",False,0.833,0.75,0.792,0.875,0.75
+flip_rotate,0.662,0.594,0.229,"[0.24, 0.24]",False,0.229,0.583,0.708,0.542,0.542

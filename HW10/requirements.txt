@@ -1,0 +1,12 @@
+torch
+torchvision                   # Qwen3-VL processor
+transformers==5.15.0          # Qwen3-4B (作業一、三), Qwen3-VL-2B (作業二), DeBERTa classifier, multilingual-e5 (JailGuard)
+accelerate
+google-genai>=1.30            # Gemini (target / guard / P-LLM); key from GEMINI_API_KEY
+numpy
+pandas
+matplotlib
+Pillow
+requests
+nbconvert
+ipykernel

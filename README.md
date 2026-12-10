@@ -62,6 +62,11 @@ NYCU College of Artificial Intelligence
   - **作業二**: Multimodal Agent — Image Analysis / Editing / Stitching, Web Photo Fetching, LLM + Tool Cache, Voice Conversation (gTTS + Whisper)
   - **作業三**: Two Agent Skills (Panorama Studio, Visual Report) with Progressive Disclosure, Self-written Code (CodeAct), Per-step Decision Trace
 
+- **[HW10: Attacks and Defences of LLMs and AI Agents (點此查閱完整作業報告)](HW10/README.md)**
+  - **作業一**: Customer-service LLM (Qwen3-4B) x 7 Prompt-Injection Types (72 Cases); Prompt Hardening, Injection Classifier, NeMo-style Guardrails, Layered Defence
+  - **作業二**: Product-Inspection VLM on MVTec AD x 6 Visual Prompt Injections (2 Held-out); Llama-Guard-style Image Safety Classifier; JailGuard (10 Image Mutators, 4 Mutation Policies, KL Divergence)
+  - **作業三**: Document-Management Agent x Control-Flow / Data-Flow Attacks; Tool Permission, Parameter Validation, User Confirmation; CaMeL Dual-LLM with Capabilities and Security Policy
+
 ---
 
 ## 環境建置說明（Miniconda / Anaconda）
@@ -137,4 +142,9 @@ cd ../HW09
 pip install -r requirements.txt
 python HW09_main.py            # 作業一～三；加上 --ui 啟動介面
 # 或啟動互動介面：jupyter notebook HW09_notebook.ipynb
+
+# 12. 執行 HW10（LLM / VLM / Agent 攻擊與防禦；需要 GPU：Colab T4 或 RTX 2080 Ti，以及環境變數 GEMINI_API_KEY）
+cd ../HW10
+pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute HW10_notebook.ipynb --output HW10_notebook_executed.ipynb --ExecutePreprocessor.timeout=-1
 ```
